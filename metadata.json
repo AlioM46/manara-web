@@ -1,0 +1,7 @@
+{
+  "name": "Figma to Code Pro",
+  "description": "A professional tool to convert Figma designs into high-quality React and Tailwind CSS code using AI.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "IBM Plex Sans Arabic", sans-serif;
+  
+  --color-bg-main: #f4f5f9;
+  --color-brand-purple: #662583;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-main text-gray-900 text-right h-full;
+    font-family: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+    direction: rtl;
+    font-size: 16px;
+    line-height: 150%;
+    font-weight: 500;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+    font-weight: 500;
+  }
+}
