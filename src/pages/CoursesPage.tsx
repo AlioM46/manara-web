@@ -14,6 +14,8 @@ type CartDialogState = {
   mode: 'added' | 'exists';
 } | null;
 
+const COURSE_SKELETON_COUNT = 6;
+
 export function CoursesPage() {
   const navigate = useNavigate();
   const { session } = useAuth();
@@ -114,7 +116,7 @@ export function CoursesPage() {
 
       <div className="px-6 space-y-4">
         {isLoading &&
-          Array.from({ length: 3 }).map((_, index) => (
+          Array.from({ length: COURSE_SKELETON_COUNT }).map((_, index) => (
             <div
               key={`course-skeleton-${index}`}
               className="bg-white p-5 rounded-[32px] shadow-sm border border-gray-50 flex gap-4 items-stretch animate-pulse"

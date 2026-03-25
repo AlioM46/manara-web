@@ -2,7 +2,7 @@ import { apiRequest } from '../../lib/api';
 
 type WalletRecord = Record<string, unknown>;
 
-export type WalletPurchaseType = 'sham' | 'card' | 'coupon' | 'package' | 'default';
+export type WalletPurchaseType = 'sham' | 'card' | 'coupon' | 'course' | 'package' | 'default';
 
 export type WalletPurchase = {
   id: number | string;
@@ -121,36 +121,52 @@ function formatDate(value: string | null) {
 
 function resolvePurchaseType(record: WalletRecord | null, title: string): WalletPurchaseType {
   const firstItem = extractFirstItemRecord(record);
-  const rawType =
-    getString(record, ['purchase_type', 'type', 'payment_method', 'method', 'transaction_type', 'kind'])?.toLowerCase() ??
-    getString(firstItem, ['type'])?.toLowerCase() ??
+  const course = getNestedRecord(record, 'course') ?? getNestedRecord(firstItem, 'course');
+  const rawTransactionType =
+    getString(record, ['purchase_type', 'type', 'transaction_type', 'kind'])?.toLowerCase() ??
+    getString(firstItem, ['purchase_type', 'type', 'transaction_type', 'kind'])?.toLowerCase() ??
+    '';
+  const rawPaymentMethod =
+    getString(record, ['payment_method', 'method'])?.toLowerCase() ??
+    getString(firstItem, ['payment_method', 'method'])?.toLowerCase() ??
     '';
   const normalizedTitle = title.toLowerCase();
 
-  if (rawType.includes('sham') || normalizedTitle.includes('شام')) {
+  if (rawTransactionType.includes('course') || course || normalizedTitle.includes('دورة')) {
+    return 'course';
+  }
+
+  if (
+    rawTransactionType.includes('package') ||
+    rawTransactionType.includes('bundle') ||
+    normalizedTitle.includes('باقة')
+  ) {
+    return 'package';
+  }
+
+  if (rawTransactionType.includes('sham') || rawPaymentMethod.includes('sham') || normalizedTitle.includes('شام')) {
     return 'sham';
   }
 
   if (
-    rawType.includes('card') ||
-    rawType.includes('cart') ||
+    rawTransactionType.includes('card') ||
+    rawTransactionType.includes('cart') ||
+    rawPaymentMethod.includes('card') ||
+    rawPaymentMethod.includes('cart') ||
     normalizedTitle.includes('كارت') ||
     normalizedTitle.includes('بطاقة')
   ) {
     return 'card';
   }
 
-  if (rawType.includes('coupon') || rawType.includes('copun') || normalizedTitle.includes('كوبون')) {
-    return 'coupon';
-  }
-
   if (
-    rawType.includes('package') ||
-    rawType.includes('bundle') ||
-    normalizedTitle.includes('باقة') ||
-    normalizedTitle.includes('دورة')
+    rawTransactionType.includes('coupon') ||
+    rawTransactionType.includes('copun') ||
+    rawPaymentMethod.includes('coupon') ||
+    rawPaymentMethod.includes('copun') ||
+    normalizedTitle.includes('كوبون')
   ) {
-    return 'package';
+    return 'coupon';
   }
 
   return 'default';

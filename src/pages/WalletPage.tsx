@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AlertCircle, Briefcase, Package, Plus, ShoppingCart, TicketPercent, Wallet as WalletIcon } from 'lucide-react';
+import { AlertCircle, BookOpen, Briefcase, Package, ShoppingCart, TicketPercent, Wallet as WalletIcon } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../features/auth/AuthContext';
@@ -24,6 +24,11 @@ function getTransactionIcon(type: WalletPurchase['type']) {
       return {
         containerClassName: 'bg-orange-50 text-orange-500',
         icon: <TicketPercent className="w-6 h-6" />,
+      };
+    case 'course':
+      return {
+        containerClassName: 'bg-sky-50 text-sky-500',
+        icon: <BookOpen className="w-6 h-6" />,
       };
     case 'package':
       return {
@@ -112,7 +117,7 @@ export function WalletPage() {
           className="flex flex-col items-center gap-2 mx-auto active:scale-95 transition-transform"
         >
           <div className="w-14 h-14 bg-orange-500 rounded-2xl flex items-center justify-center shadow-lg shadow-orange-200">
-            <Plus className="w-8 h-8 text-white" />
+            <WalletIcon className="w-8 h-8 text-white" />
           </div>
           <span className="text-gray-400 font-medium text-[13px]">إضافة اموال</span>
         </button>

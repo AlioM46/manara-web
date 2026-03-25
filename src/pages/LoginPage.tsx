@@ -10,8 +10,8 @@ export function LoginPage() {
   const location = useLocation();
   const { isAuthenticated, login } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
-  const [email, setEmail] = useState('omar@gmail.com');
-  const [password, setPassword] = useState('12341234');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -84,8 +84,6 @@ export function LoginPage() {
 
         <h3 className="text-[18px] font-medium text-gray-900 mb-10 text-center tracking-tight">سجل دخولك الآن!</h3>
 
-        <p className="text-center text-[12px] text-gray-400 mb-8">النسخة الحالية متصلة بعقد الـ API الجديد على `https://app.mnaraforedu.com`.</p>
-
         <form className="space-y-8" onSubmit={handleSubmit}>
           <div className="relative group">
             <label className="absolute -top-3 right-6 bg-white px-2 text-[12px] font-medium text-brand-purple z-10 transition-colors group-focus-within:text-brand-purple">
@@ -97,7 +95,7 @@ export function LoginPage() {
                 type="email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                placeholder="hello.carrotlabs@gmail.com"
+                placeholder="أدخل بريدك الإلكتروني"
                 className="flex-1 outline-none text-gray-900 font-medium bg-transparent text-right placeholder:text-gray-300 text-[14px]"
                 autoComplete="email"
                 required
@@ -115,7 +113,7 @@ export function LoginPage() {
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                placeholder="••••••••"
+                placeholder="أدخل كلمة المرور"
                 className="flex-1 outline-none text-gray-900 font-medium bg-transparent text-right placeholder:text-gray-300 text-[14px]"
                 autoComplete="current-password"
                 required
